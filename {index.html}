@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambola Game World</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<header class="game-header">
+    <div class="logo">
+    </div>
+    <div class="titles">
+        <h2>WELCOME TO</h2>
+        <h1>B I N G O W O R L D</h1>
+    </div>
+</header>
+
+<nav class="user-actions">
+    <button class="nav-btn">Whatsapp</button>
+    <button class="nav-btn">Agent list</button>
+    <button class="nav-btn">Call</button>
+    <button class="nav-btn">Login</button>
+</nav>
+
+<section class="ticket-check-section">
+    <h3>CHECK AVAILABLE TICKET</h3>
+</section>
+
+<section class="history-grid-section">
+    <h3>CALLED NUMBERS</h3>
+    <div class="history-grid" id="history-grid">
+        </div>
+</section>
+
+<section class="timer-section">
+    <div class="timer-display">
+        <div class="time-box">
+            <span id="hours">00</span>
+            <span class="label">Hours</span>
+        </div>
+        <div class="time-box">
+            <span id="minutes">05</span>
+            <span class="label">Minutes</span>
+        </div>
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <span class="label">Seconds</span>
+        </div>
+    </div>
+    <div class="date-time-info">
+        <span id="current-date">00/00/0000</span>
+        <span id="current-time">00:00:00 AM</span>
+    </div>
+</section>
+
+<section class="game-area">
+    <div class="number-ball-display">
+        <span id="current-number">?</span>
+    </div>
+</section>
+
+<section class="ticket-preview">
+    
+    <div class="ticket-wrapper" id="ticket-1">
+        <div class="ticket-label">Alice</div>
+        <div class="ticket-numbers">
+            <span class="ticket-num" data-number="7">7</span> 
+            <span class="ticket-num" data-number="24">24</span> 
+            <span class="ticket-num" data-number="44">44</span> 
+            <span class="ticket-num" data-number="68">68</span> 
+            <span class="ticket-num" data-number="72">72</span>
+        </div>
+    </div>
+
+    <div class="ticket-wrapper" id="ticket-2">
+        <div class="ticket-label">Bob</div>
+        <div class="ticket-numbers">
+            <span class="ticket-num" data-number="3">3</span> 
+            <span class="ticket-num" data-number="23">23</span> 
+            <span class="ticket-num" data-number="42">42</span> 
+            <span class="ticket-num" data-number="60">60</span> 
+            <span class="ticket-num" data-number="80">80</span>
+        </div>
+    </div>
+
+    <div class="ticket-wrapper" id="ticket-3">
+        <div class="ticket-label">Charlie</div>
+        <div class="ticket-numbers">
+            <span class="ticket-num" data-number="12">12</span> 
+            <span class="ticket-num" data-number="26">26</span> 
+            <span class="ticket-num" data-number="40">40</span> 
+            <span class="ticket-num" data-number="65">65</span> 
+            <span class="ticket-num" data-number="71">71</span>
+        </div>
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

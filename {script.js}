@@ -1,0 +1,184 @@
+// --- Tambola Game Logic (script.js) ---
+
+// --- 1. GLOBAL VARIABLES AND INITIALIZATION ---
+const hoursSpan = document.getElementById('hours');
+const minutesSpan = document.getElementById('minutes');
+const secondsSpan = document.getElementById('seconds');
+const currentDateSpan = document.getElementById('current-date');
+const currentTimeSpan = document.getElementById('current-time');
+const currentNumberDisplay = document.getElementById('current-number');
+
+// Set a target duration for the number draw (e.g., 5 minutes)
+const gameDurationSeconds = 300; // 5 minutes (5 * 60)
+let timeRemaining = gameDurationSeconds;
+let availableNumbers = Array.from({length: 90}, (_, i) => i + 1); // Array [1, 2, 3, ..., 90]
+let drawnHistory = []; // History of numbers already called
+
+// --- NEW: Ticket Data and Status Tracking ---
+const ticketsData = {
+    'ticket-1': {
+        numbers: [7, 24, 44, 68, 72], // The numbers on the ticket (matches your HTML)
+        markedCount: 0,
+        rows: [[7, 24, 44, 68, 72]], // Simplified: all numbers are treated as one row
+        hasWon: false
+    },
+    'ticket-2': {
+        numbers: [3, 23, 42, 60, 80],
+        markedCount: 0,
+        rows: [[3, 23, 42, 60, 80]],
+        hasWon: false
+    },
+    'ticket-3': {
+        numbers: [12, 26, 40, 65, 71],
+        markedCount: 0,
+        rows: [[12, 26, 40, 65, 71]],
+        hasWon: false
+    }
+};
+
+let earlyFiveClaimed = false; // Flag to ensure Early 5 is only awarded once
+
+// --- 2. TIMER LOGIC ---
+function updateTimer() {
+    // Calculate time components
+    const h = Math.floor(timeRemaining / 3600);
+    const m = Math.floor((timeRemaining % 3600) / 60);
+    const s = timeRemaining % 60;
+
+    // Display with leading zeros
+    hoursSpan.textContent = h.toString().padStart(2, '0');
+    minutesSpan.textContent = m.toString().padStart(2, '0');
+    secondsSpan.textContent = s.toString().padStart(2, '0');
+
+    if (timeRemaining <= 0) {
+        // When the timer hits zero, draw a new number
+        drawNewNumber();
+        
+        // Reset the timer for the next draw
+        timeRemaining = gameDurationSeconds;
+    } else {
+        timeRemaining--;
+    }
+}
+
+// 3. DATE AND TIME DISPLAY
+function updateDateTime() {
+    const now = new Date();
+    
+    // Format Date (DD/MM/YYYY)
+    const dateOptions = { year: 'numeric', month: '2-digit', day: '2-digit' };
+    currentDateSpan.textContent = now.toLocaleDateString('en-GB', dateOptions);
+
+    // Format Time (HH:MM:SS AM/PM)
+    const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+    currentTimeSpan.textContent = now.toLocaleTimeString('en-US', timeOptions);
+}
+
+
+// --- 4. TAMBOLA NUMBER DRAWING LOGIC ---
+function drawNewNumber() {
+
+// 2. function drawNewNumber() {
+    if (availableNumbers.length === 0) { /* ... */ }
+
+    // 1. Get a random index... (existing logic)
+    const randomIndex = Math.floor(Math.random() * availableNumbers.length);
+    
+    // 2. Select the number
+    const drawnNumber = availableNumbers[randomIndex];
+    
+    // 3. Update the display
+    currentNumberDisplay.textContent = drawnNumber.toString();
+    
+    // <--- THIS IS THE NEW LINE TO ADD --->
+    document.getElementById(`h-${drawnNumber}`).classList.add('drawn'); 
+
+    // 4. Move the number from available to history
+    availableNumbers.splice(randomIndex, 1); 
+    drawnHistory.push(drawnNumber); 
+    
+    console.log(`Drawn Number: ${drawnNumber}, Remaining: ${availableNumbers.length}`);
+}
+        clickedElement.classList.add('marked');
+        console.log(`Marked number ${numberValue}`);
+
+        // ACTIVATE THE WINNING CHECK HERE!
+        checkWinnings(clickedElement.closest('.ticket-wrapper').id); 
+    }    
+
+    // 1. Get a random index from the available numbers
+    const randomIndex = Math.floor(Math.random() * availableNumbers.length);
+    
+    // 2. Select the number
+    const drawnNumber = availableNumbers[randomIndex];
+    
+    // 3. Update the large display
+    currentNumberDisplay.textContent = drawnNumber.toString();
+    
+    // 4. Update the history (remove from available and add to drawn history)
+    availableNumbers.splice(randomIndex, 1); 
+    drawnHistory.push(drawnNumber); 
+    
+    console.log(`Drawn Number: ${drawnNumber}, Remaining: ${availableNumbers.length}`);
+}
+
+
+// --- 5. TICKET MARKING FUNCTIONALITY ---
+
+// Get all elements with the class 'ticket-num'
+const allTicketNumbers = document.querySelectorAll('.ticket-num');
+
+allTicketNumbers.forEach(numberSpan => {
+    // Attach the marking function to every clickable ticket number
+    numberSpan.addEventListener('click', handleTicketMarking);
+});
+
+function handleTicketMarking(event) {
+    const clickedElement = event.target;
+    
+    // Get the number value from the data-number attribute
+    const numberValue = clickedElement.getAttribute('data-number');
+    
+    // This is optional: a basic check to see if the marked number has actually been drawn.
+    // In a real application, you would enforce this check.
+    const numberIsDrawn = drawnHistory.includes(parseInt(numberValue));
+    
+    if (!numberIsDrawn) {
+        // console.log(`Cannot mark ${numberValue}. It has not been drawn yet.`);
+        // return; // Uncomment this line to prevent marking numbers that haven't been called
+    }
+
+    // 1. Toggle the 'marked' CSS class
+    if (clickedElement.classList.contains('marked')) {
+        // If already marked, unmark it (allows fixing mistakes)
+        clickedElement.classList.remove('marked');
+        console.log(`Unmarked number ${numberValue}`);
+    } 
+    else {
+        // Mark the number
+        clickedElement.classList.add('marked');
+        console.log(`Marked number ${numberValue}`);
+
+        // --- Winning Check Placeholder ---
+        // Next step: Call a function to check if this action resulted in a win (e.g., Full House)
+        // checkWinnings(clickedElement.closest('.ticket-wrapper').id);
+    }
+}
+
+
+// --- 6. // --- 6. INITIALIZATION (Starts the game) ---
+
+initializeHistoryGrid(); // <--- THIS LINE BUILDS THE 1-90 GRID
+
+const timerInterval = setInterval(updateTimer, 1000); 
+setInterval(updateDateTime, 1000);
+
+// Run once immediately to set the first number and current time
+drawNewNumber();
+updateDateTime();
+const timerInterval = setInterval(updateTimer, 1000); // Update the timer every 1 second
+setInterval(updateDateTime, 1000); // Update date/time every second
+
+// Draw the first number immediately when the script runs
+drawNewNumber();
+updateDateTime(); // Run once immediately

@@ -1,0 +1,211 @@
+/* --- Tambola Style Sheet (style.css) --- */
+
+/* 1. GLOBAL STYLES & BACKGROUND */
+body {
+    /* Set a dark, vibrant background color or use a background image/video effect */
+    background-color: #38003c; /* Deep Purple */
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. HEADER STYLING */
+.game-header {
+    background: linear-gradient(to right, #6a008a, #8c1eff); /* Purple Gradient */
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.titles {
+    text-align: center;
+    flex-grow: 1; /* Allows the titles to take up the main space */
+}
+
+.titles h2 { /* CHANU */
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 5px;
+    color: #ffcc00; /* Gold/Yellow color for contrast */
+}
+
+.titles h1 { /* TAMBOLA GAME */
+    margin: 5px 0 0 0;
+    padding: 5px 20px;
+    font-size: 32px;
+    letter-spacing: 10px;
+    background-color: #555555; /* Dark background behind text */
+    display: inline-block;
+    border: 3px solid #ffcc00;
+}
+
+/* 3. NAVIGATION BAR STYLING */
+.user-actions {
+    background-color: #8c1eff; /* Bright purple bar */
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 2px solid #ffcc00;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    padding: 5px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* 4. CHECK TICKET SECTION */
+.ticket-check-section {
+    background-color: #6a008a; /* Slightly darker purple */
+    text-align: center;
+    padding: 10px;
+}
+
+.ticket-check-section h3 {
+    margin: 0;
+    text-transform: uppercase;
+    font-size: 18px;
+}
+
+/* 5. TIMER SECTION */
+.timer-section {
+    background-color: #8c1eff; /* Same bright purple */
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.timer-display {
+    display: flex;
+    justify-content: space-around;
+    width: 80%;
+    margin: 10px auto;
+    border: 1px solid white; /* Border around the main timer box */
+}
+
+.time-box {
+    flex-grow: 1;
+    padding: 5px 0;
+    border-right: 1px solid white;
+}
+
+.time-box:last-child {
+    border-right: none;
+}
+
+.label {
+    display: block;
+    font-size: 12px;
+}
+
+.timer-section span {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.date-time-info {
+    background-color: #6a008a;
+    padding: 5px;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* 6. TICKET PREVIEW SECTION */
+.ticket-preview {
+    padding: 20px;
+    background-color: #38003c;
+}
+
+.ticket-wrapper {
+    display: flex;
+    margin-bottom: 15px;
+    background-color: #6a008a;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.ticket-label {
+    background-color: #4b005e;
+    padding: 10px;
+    font-weight: bold;
+    min-width: 100px;
+    text-align: center;
+}
+
+.ticket-numbers {
+    padding: 10px;
+    display: flex;
+    gap: 20px; /* Space between the numbers */
+    align-items: center;
+}
+
+/* Base style for individual ticket numbers (ticket-num is the new class from HTML update) */
+.ticket-num {
+    background-color: #d11d73; /* Bright Pink background for ticket numbers */
+    padding: 5px 8px;
+    border-radius: 3px;
+    font-weight: bold;
+    cursor: pointer; /* Indicates it's clickable */
+    user-select: none; /* Prevents text highlighting when clicking */
+    transition: all 0.2s ease;
+}
+
+/* --- NEW STYLE: Marked number style --- */
+.ticket-num.marked {
+    background-color: #555555; /* Dark gray color */
+    color: #cccccc;           /* Light gray text */
+    text-decoration: line-through; /* Adds a line through the number */
+    cursor: default;           
+    transform: scale(0.95); /* Slightly shrinks it when marked */
+}
+
+
+/* 7. LARGE NUMBER DISPLAY (Center ball) */
+.game-area {
+    /* Placeholder for the vibrant background image shown in the screenshot */
+    background-color: #4b005e; 
+    padding:
+/* --- History Grid Styles --- */
+
+.history-grid-section {
+    background-color: #4b005e; /* Darker purple background */
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.history-grid-section h3 {
+    margin-top: 0;
+    color: #ffcc00; /* Gold color for heading */
+}
+
+.history-grid {
+    display: grid;
+    /* Creates a grid with 10 columns */
+    grid-template-columns: repeat(10, 1fr); 
+    gap: 5px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.history-number {
+    background-color: #6a008a; /* Base color for undrawn numbers */
+    color: white;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 3px;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+/* Style for numbers that HAVE been drawn (The bright pink highlight) */
+.history-number.drawn {
+    background-color: #e91e63; /* Bright Pink background */
+    transform: scale(1.1); /* Pop out effect */
+    box-shadow: 0 0 5px #ffcc00; /* Subtle glow */
+}
